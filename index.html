@@ -1,0 +1,1089 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Priya Lodwal | Creative Professional Portfolio</title>
+  <meta
+    name="description"
+    content="Personal portfolio of Priya Lodwal — Creative Professional specializing in Event Management, Media, Social Media, and Digital Creativity in Delhi NCR, India."
+  />
+
+  <!-- Free Google Fonts for luxury editorial headings and clean modern readability -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Thin gold scroll depth progress bar -->
+  <div id="scroll-progress-bar" class="scroll-progress-bar" aria-hidden="true"></div>
+
+  <!-- Full-viewport 3D ambient WebGL background (scroll & cursor reactive) -->
+  <canvas id="ambient-3d-canvas" class="ambient-3d-canvas" aria-hidden="true"></canvas>
+
+  <!-- ================= CINEMATIC WEBSITE OPENING ================= -->
+  <div id="intro-curtain" class="intro-curtain" role="region" aria-label="Portfolio opening animation">
+    <div class="intro-spotlight" aria-hidden="true"></div>
+    <div class="intro-inner">
+      <p class="intro-eyebrow">Creative Professional Portfolio</p>
+      <h2 class="intro-name">PRIYA <span>LODWAL</span></h2>
+      <div class="intro-line" aria-hidden="true"></div>
+      <p class="intro-tagline">Event Management &bull; Media &bull; Social Media &bull; Digital Creativity</p>
+    </div>
+    <button id="skip-intro-btn" type="button" class="skip-intro-btn">Skip Intro</button>
+  </div>
+
+  <!-- ================= NAVIGATION ================= -->
+  <header class="navbar" id="top">
+    <div class="container nav-container">
+      <a href="#home" class="brand" aria-label="Priya Lodwal Home">
+        <span class="brand-monogram" aria-hidden="true">PL</span>
+        <span class="brand-name">Priya <span class="gold-text">Lodwal</span></span>
+      </a>
+
+      <button
+        id="menu-toggle"
+        class="menu-toggle"
+        type="button"
+        aria-label="Open navigation menu"
+        aria-expanded="false"
+        aria-controls="nav-links"
+      >
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+
+      <nav id="nav-links" class="nav-links" aria-label="Main navigation">
+        <a href="#home" class="nav-link active">Home</a>
+        <a href="#about" class="nav-link">About</a>
+        <a href="#journey" class="nav-link">My Journey</a>
+        <a href="#experience" class="nav-link">Experience</a>
+        <a href="#skills" class="nav-link">Skills</a>
+        <a href="#projects" class="nav-link">Projects</a>
+        <a href="#achievements" class="nav-link">Gallery</a>
+        <a href="#education" class="nav-link">Education</a>
+        <a href="#contact" class="nav-link nav-cta">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= A. HOME / HERO ================= -->
+    <section id="home" class="hero section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-identity-pill">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>PRIYA LODWAL &bull; Creative Professional</span>
+          </div>
+
+          <p class="hero-disciplines">
+            Event Management &nbsp;|&nbsp; Media &nbsp;|&nbsp; Social Media &nbsp;|&nbsp; Digital Creativity
+          </p>
+
+          <h1>
+            Creativity. Experience.
+            <span class="gold-gradient-text">Vision. Continuous Growth.</span>
+          </h1>
+
+          <p class="hero-description">
+            Turning ideas into experiences through creativity, coordination and
+            continuous learning.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#journey" class="btn btn-gold">Explore My Journey</a>
+            <a href="#contact" class="btn btn-outline">Let's Connect</a>
+          </div>
+
+          <div class="hero-meta-bar">
+            <div class="meta-chip">
+              <span class="meta-label">Location</span>
+              <span class="meta-value">Delhi NCR, India</span>
+            </div>
+            <div class="meta-chip">
+              <span class="meta-label">Education</span>
+              <span class="meta-value">BA Programme — University of Delhi</span>
+            </div>
+          </div>
+        </div>
+
+        <!--
+          3D Presentation & Future GLB/GLTF Character Slot:
+          - Currently displays Priya's original black-blazer photograph (image/priya-portrait.jpg)
+            inside an interactive 3D parallax showcase with WebGL orbital lighting.
+          - When a rigged 3D character file is ready at model/priya-character.glb, enable
+            MODEL_CONFIG.enabled = true in script.js to load it via THREE.GLTFLoader.
+        -->
+        <div class="hero-visual">
+          <div id="hero-3d-stage" class="hero-3d-stage">
+            <div class="orbit-ring orbit-ring-outer" aria-hidden="true"></div>
+            <div class="orbit-ring orbit-ring-inner" aria-hidden="true"></div>
+            <div class="pedestal-glow" aria-hidden="true"></div>
+
+            <!-- Future GLB/GLTF Three.js model mount point -->
+            <div id="glb-character-mount" class="glb-character-mount hidden" aria-hidden="true"></div>
+
+            <div id="character-stage-inner" class="character-stage-inner">
+              <div class="character-frame">
+                <div class="character-idle-motion">
+                  <img
+                    id="hero-portrait-img"
+                    class="character-image"
+                    src="image/priya-portrait.jpg"
+                    alt="Priya Lodwal in a professional black blazer"
+                  />
+                  <div class="character-lighting" aria-hidden="true"></div>
+                </div>
+                <div class="character-frame-border" aria-hidden="true"></div>
+                <div class="portrait-caption">
+                  <span class="caption-name">Priya Lodwal</span>
+                  <span class="caption-note">Delhi NCR, India</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= B. ABOUT ME ================= -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Profile</p>
+          <h2>About <span class="gold-text">Me</span></h2>
+          <p class="section-lead">
+            Creative, ambitious, adaptable, and committed to meaningful work and
+            continuous growth.
+          </p>
+        </div>
+
+        <div class="about-grid about-grid-3d">
+          <div class="about-portrait-pedestal reveal">
+            <div class="pedestal-3d-frame">
+              <img
+                src="image/priya-portrait.jpg"
+                alt="Priya Lodwal portrait in professional black blazer"
+                loading="lazy"
+              />
+              <div class="pedestal-3d-rim" aria-hidden="true"></div>
+            </div>
+            <div class="pedestal-3d-base" aria-hidden="true"></div>
+          </div>
+
+          <article class="glass-card about-story tile-3d reveal">
+            <h3>Creative Professional &amp; Coordinator</h3>
+            <p>
+              I am Priya Lodwal, a Delhi NCR–based professional with a BA
+              Programme background from the University of Delhi. Across event
+              management, media, social media management, client communication,
+              coordination, and operations, I thrive on bringing structure and
+              energy to every project I support.
+            </p>
+            <p>
+              I enjoy learning new things, exploring emerging technology,
+              working closely with people, and managing multiple
+              responsibilities with calm adaptability. Looking ahead, I am
+              excited by creativity, digital innovation, AI tools, 3D websites,
+              and continuous self-development as I explore new opportunities.
+            </p>
+          </article>
+
+          <div class="about-pillars reveal">
+            <div class="glass-card pillar-card">
+              <span class="pillar-tag">Identity</span>
+              <h4>Priya Lodwal</h4>
+              <p>Creative Professional &bull; Event Management &amp; Media</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <span class="pillar-tag">Base</span>
+              <h4>Delhi NCR, India</h4>
+              <p>Open to creative, media, and digital collaborations.</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <span class="pillar-tag">Strengths</span>
+              <h4>Adaptable &amp; Quick Learner</h4>
+              <p>Balancing people, planning, and fast-moving operations.</p>
+            </div>
+            <div class="glass-card pillar-card">
+              <span class="pillar-tag">Interests</span>
+              <h4>Digital Innovation</h4>
+              <p>Creativity, AI tools, 3D websites, and continuous growth.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= C. MY JOURNEY ================= -->
+    <section id="journey" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Progression</p>
+          <h2>My <span class="gold-text">Journey</span></h2>
+          <p class="section-lead">
+            Every chapter has built discipline, coordination, creative
+            confidence, and a drive to keep evolving.
+          </p>
+        </div>
+
+        <div class="timeline timeline-3d-conduit">
+          <div class="timeline-pulse-runner" aria-hidden="true"></div>
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <span class="timeline-date">2018–2020</span>
+              <h3>Early Work Discipline &amp; Teamwork</h3>
+              <p class="timeline-company">Haldiram &bull; Team Member</p>
+              <p>
+                Built my professional foundation in a fast-paced environment,
+                developing teamwork, customer responsiveness, and everyday
+                reliability.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <span class="timeline-date">2020–2021</span>
+              <h3>Operations &amp; Execution Focus</h3>
+              <p class="timeline-company">BigBasket &bull; Picker</p>
+              <p>
+                Strengthened attention to detail, operational speed, and
+                consistent execution across daily fulfillment tasks.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <span class="timeline-date">Media &amp; Events</span>
+              <h3>From Internship to Management Responsibilities</h3>
+              <p class="timeline-company">Limelight Entertainment / Rainbow Media</p>
+              <p>
+                Entered the event management and media industry as an intern and
+                progressed into management responsibilities—coordinating live
+                events, teams, clients, operations, and social media presence.
+              </p>
+            </div>
+          </article>
+
+          <article class="timeline-item reveal">
+            <div class="timeline-marker" aria-hidden="true"></div>
+            <div class="glass-card timeline-card">
+              <span class="timeline-date">Looking Forward</span>
+              <h3>Digital Creativity &amp; Continuous Learning</h3>
+              <p class="timeline-company">Personal Growth</p>
+              <p>
+                Combining event coordination and media experience with a
+                growing interest in AI tools, digital innovation, and 3D
+                website experiences.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= D. EXPERIENCE ================= -->
+    <section id="experience" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Career</p>
+          <h2>Work <span class="gold-text">Experience</span></h2>
+          <p class="section-lead">
+            Verified roles and responsibilities across operations, media, and
+            event management.
+          </p>
+        </div>
+
+        <div class="experience-grid">
+          <article class="glass-card exp-card exp-featured reveal">
+            <div class="exp-header">
+              <div>
+                <span class="exp-industry">Event Management &amp; Media</span>
+                <h3>Limelight Entertainment / Rainbow Media</h3>
+                <p class="exp-role">Started as Intern &rarr; Took on Management Responsibilities</p>
+              </div>
+            </div>
+            <p class="exp-summary">
+              Contributed across event planning, live execution, media
+              coordination, and digital presence.
+            </p>
+            <ul class="exp-list">
+              <li>Event Management &amp; Event Coordination</li>
+              <li>Team Management &amp; Operations Execution</li>
+              <li>Client Communication</li>
+              <li>Social Media Management</li>
+            </ul>
+          </article>
+
+          <article class="glass-card exp-card reveal">
+            <div class="exp-header">
+              <div>
+                <span class="exp-date">2020–2021</span>
+                <h3>BigBasket</h3>
+                <p class="exp-role">Picker</p>
+              </div>
+            </div>
+            <p class="exp-summary">
+              Handled daily order picking with accuracy, speed, and consistent
+              adherence to operational workflows.
+            </p>
+          </article>
+
+          <article class="glass-card exp-card reveal">
+            <div class="exp-header">
+              <div>
+                <span class="exp-date">2018–2020</span>
+                <h3>Haldiram</h3>
+                <p class="exp-role">Team Member</p>
+              </div>
+            </div>
+            <p class="exp-summary">
+              Supported day-to-day floor operations, customer service, and
+              collaborative team execution.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= E. SKILLS ================= -->
+    <section id="skills" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Capabilities</p>
+          <h2>Core <span class="gold-text">Skills</span></h2>
+          <p class="section-lead">
+            Filter by category or select any card to inspect how each skill
+            supports my work.
+          </p>
+        </div>
+
+        <div class="filter-bar reveal" role="group" aria-label="Filter skills by category">
+          <button type="button" class="filter-btn active" data-skill-filter="all">All Skills</button>
+          <button type="button" class="filter-btn" data-skill-filter="event">Event &amp; Management</button>
+          <button type="button" class="filter-btn" data-skill-filter="communication">Communication</button>
+          <button type="button" class="filter-btn" data-skill-filter="media">Media &amp; Digital</button>
+          <button type="button" class="filter-btn" data-skill-filter="web">Web &amp; Digital Development</button>
+        </div>
+
+        <div class="skills-grid">
+          <!-- Event & Management -->
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="event">
+            <span class="skill-category-label">Event &amp; Management</span>
+            <h3>Event Management</h3>
+            <p>Coordinating end-to-end event flow, schedules, and on-site readiness.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="event">
+            <span class="skill-category-label">Event &amp; Management</span>
+            <h3>Event Coordination</h3>
+            <p>Aligning teams, timelines, and stage activities during live programs.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="event">
+            <span class="skill-category-label">Event &amp; Management</span>
+            <h3>Team Management</h3>
+            <p>Guiding crew members and keeping responsibilities clear under pressure.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="event">
+            <span class="skill-category-label">Event &amp; Management</span>
+            <h3>Operations Management</h3>
+            <p>Organizing day-to-day logistics and smooth backstage operations.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="event">
+            <span class="skill-category-label">Event &amp; Management</span>
+            <h3>Planning &amp; Execution</h3>
+            <p>Turning event plans into dependable on-ground delivery.</p>
+          </button>
+
+          <!-- Communication -->
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="communication">
+            <span class="skill-category-label">Communication</span>
+            <h3>Client Communication</h3>
+            <p>Building clear, respectful rapport with clients and stakeholders.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="communication">
+            <span class="skill-category-label">Communication</span>
+            <h3>Team Coordination</h3>
+            <p>Keeping everyone aligned across fast-moving schedules.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="communication">
+            <span class="skill-category-label">Communication</span>
+            <h3>Professional Communication</h3>
+            <p>Clear, composed communication in media and corporate settings.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="communication">
+            <span class="skill-category-label">Communication</span>
+            <h3>Multitasking</h3>
+            <p>Managing parallel priorities calmly without losing focus.</p>
+          </button>
+
+          <!-- Media & Digital -->
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="media">
+            <span class="skill-category-label">Media &amp; Digital</span>
+            <h3>Social Media Management</h3>
+            <p>Supporting brand presence, updates, and audience engagement online.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="media">
+            <span class="skill-category-label">Media &amp; Digital</span>
+            <h3>Content Coordination</h3>
+            <p>Organizing visual media coverage and campaign assets on schedule.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="media">
+            <span class="skill-category-label">Media &amp; Digital</span>
+            <h3>Digital Creativity</h3>
+            <p>Bringing fresh visual ideas to digital storytelling and presentation.</p>
+          </button>
+
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="media">
+            <span class="skill-category-label">Media &amp; Digital</span>
+            <h3>Media &amp; Fashion Industry Exposure</h3>
+            <p>Hands-on familiarity with fashion shows, awards, and talent-led events.</p>
+          </button>
+
+          <!-- Web & Digital Development (ONLY 3D Website Development) -->
+          <button type="button" class="glass-card skill-card reveal" data-skill-category="web">
+            <span class="skill-category-label">Web &amp; Digital Development</span>
+            <h3>3D Website Development</h3>
+            <p>Exploring interactive 3D web experiences and modern visual presentation.</p>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= F. PROJECTS / SELECTED EVENT EXPOSURE ================= -->
+    <section id="projects" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Selected Exposure</p>
+          <h2>Event &amp; Media <span class="gold-text">Projects</span></h2>
+          <p class="section-lead">
+            Professional exposure in event management, media, and fashion from
+            my work at Limelight Entertainment / Rainbow Media.
+          </p>
+        </div>
+
+        <div class="projects-grid">
+          <article class="glass-card project-card reveal">
+            <span class="project-tag">Fashion &bull; Live Event</span>
+            <h3>Rashami Desai Fashion Show</h3>
+            <p>
+              Professional event exposure supporting a high-profile fashion show
+              featuring Rashami Desai.
+            </p>
+            <div class="project-actions">
+              <a
+                href="https://www.instagram.com/limelight_entertainment0?knvt=MXNieWppNG9lYXp2cw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold btn-sm"
+              >
+                View Event Highlights
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm project-detail-btn"
+                data-title="Rashami Desai Fashion Show"
+                data-context="Limelight Entertainment / Rainbow Media — Event Management & Fashion Exposure"
+                data-summary="Gained live event exposure during the Rashami Desai fashion show—supporting coordination, operations, and on-ground execution in a fashion and media environment."
+              >
+                View Details
+              </button>
+            </div>
+          </article>
+
+          <article class="glass-card project-card reveal">
+            <span class="project-tag">Awards &bull; Operations</span>
+            <h3>Award Show Management</h3>
+            <p>
+              Hands-on involvement in managing workflows, team coordination, and
+              operations across major award show productions:
+            </p>
+            <ul class="award-show-list">
+              <li>Indian International Personality Award Show &ndash; Season 2</li>
+              <li>Indian International Personality Award Show &ndash; Season 3</li>
+              <li>Indian International Personality Award Show &ndash; Season 4</li>
+              <li>I Am Women of the Year Award Show &ndash; Season 4, featuring Jayati Bhatia ji</li>
+            </ul>
+            <div class="project-actions">
+              <a
+                href="https://www.instagram.com/limelight_awards?hvrq=MW1jdG9pazF3aXFxNw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold btn-sm"
+              >
+                Explore Award Show Highlights
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm project-detail-btn"
+                data-title="Award Show Management"
+                data-context="Limelight Entertainment / Rainbow Media — Award Show Coordination"
+                data-summary="Participated in award show management across Indian International Personality Award Show (Seasons 2, 3, and 4) and I Am Women of the Year Award Show – Season 4 featuring Jayati Bhatia ji—coordinating teams, client communication, and live execution."
+              >
+                View Details
+              </button>
+            </div>
+          </article>
+
+          <article class="glass-card project-card reveal">
+            <span class="project-tag">Celebrity &bull; Media</span>
+            <h3>Events Involving Sudha Chandran ji</h3>
+            <p>
+              Professional coordination and event exposure across programs
+              involving veteran artist Sudha Chandran ji.
+            </p>
+            <div class="project-actions">
+              <a
+                href="https://www.instagram.com/limelight_entertainment0?knvt=MXNieWppNG9lYXp2cw=="
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-gold btn-sm"
+              >
+                View Event Highlights
+              </a>
+              <button
+                type="button"
+                class="btn btn-outline btn-sm project-detail-btn"
+                data-title="Events Involving Sudha Chandran ji"
+                data-context="Limelight Entertainment / Rainbow Media — Media & Event Coordination"
+                data-summary="Supported event coordination, hospitality, and smooth operations for events involving Sudha Chandran ji."
+              >
+                View Details
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= G. MY ACHIEVEMENTS & EVENT MOMENTS ================= -->
+    <section id="achievements" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Gallery</p>
+          <h2>MY ACHIEVEMENTS &amp; <span class="gold-text">EVENT MOMENTS</span></h2>
+          <p class="section-lead">
+            Memorable moments from my professional journey.
+          </p>
+        </div>
+
+        <div class="gallery-masonry">
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption="Limelight Entertainment — I Am Women of the Year (with Jayati Bhatia ji)"
+            aria-label="Enlarge photo: Limelight Entertainment — I Am Women of the Year (with Jayati Bhatia ji)"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.38 PM.jpeg"
+              alt="Priya Lodwal with Jayati Bhatia ji at Limelight Entertainment I Am Women of the Year event"
+              loading="lazy"
+            />
+            <span class="gallery-caption">Limelight Entertainment &mdash; I Am Women of the Year (with Jayati Bhatia ji)</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption="Event Moment with Sudha Chandran ji"
+            aria-label="Enlarge photo: Event Moment with Sudha Chandran ji"
+          >
+            <img
+              src="gallery image/cleaned/sudha-chandran-event-moment.jpg"
+              alt="Priya Lodwal with Sudha Chandran ji"
+              loading="lazy"
+            />
+            <span class="gallery-caption">Event Moment with Sudha Chandran ji</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption="I Am Women of the Year Award Show &amp; Ramp Show (Season 5)"
+            aria-label="Enlarge photo: I Am Women of the Year Award Show & Ramp Show (Season 5)"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.39 PM (3).jpeg"
+              alt="Group moment at Limelight Entertainment I Am Women of the Year Award Show Season 5"
+              loading="lazy"
+            />
+            <span class="gallery-caption">I Am Women of the Year Award Show &amp; Ramp Show (Season 5)</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption="I Am Women of the Year Award Show (Season 2 – 2023)"
+            aria-label="Enlarge photo: I Am Women of the Year Award Show (Season 2 – 2023)"
+          >
+            <img
+              src="gallery image/cleaned/nrm-season-2-certificate.jpg"
+              alt="NRM I Am Women of the Year Award Show Season 2 2023 appreciation certificate presented to Priya Lodwal"
+              loading="lazy"
+            />
+            <span class="gallery-caption">I Am Women of the Year Award Show (Season 2 &ndash; 2023)</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption="NRM Award Show Appreciation"
+            aria-label="Enlarge photo: NRM Award Show Appreciation"
+          >
+            <img
+              src="gallery image/cleaned/nrm-award-appreciation.jpg"
+              alt="Receiving appreciation certificate at NRM Award Show"
+              loading="lazy"
+            />
+            <span class="gallery-caption">NRM Award Show Appreciation</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption="Network Rainbow Media — I Am Women of the Year"
+            aria-label="Enlarge photo: Network Rainbow Media — I Am Women of the Year"
+          >
+            <img
+              src="gallery image/cleaned/nrm-women-of-the-year-group.jpg"
+              alt="Network Rainbow Media I Am Women of the Year group photograph"
+              loading="lazy"
+            />
+            <span class="gallery-caption">Network Rainbow Media &mdash; I Am Women of the Year</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption="India Runway Show"
+            aria-label="Enlarge photo: India Runway Show"
+          >
+            <img
+              src="gallery image/cleaned/india-runway-show.jpg"
+              alt="Priya Lodwal at India Runway Show"
+              loading="lazy"
+            />
+            <span class="gallery-caption">India Runway Show</span>
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/cleaned/runway-rehearsal-lineup.jpg"
+              alt="Priya Lodwal at runway fashion lineup rehearsal"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.36 PM.jpeg"
+              alt="Priya Lodwal in navy evening gown"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.36 PM (1).jpeg"
+              alt="Priya Lodwal walking in navy sequin evening gown"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.37 PM.jpeg"
+              alt="Priya Lodwal event evening appearance"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.37 PM (1).jpeg"
+              alt="Priya Lodwal posed in evening gown"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.34 PM.jpeg"
+              alt="Priya Lodwal studio portrait"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/WhatsApp Image 2026-12-08 at 4.10.34 PM (1).jpeg"
+              alt="Priya Lodwal full-length studio look"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/cleaned/event-pink-saree-portrait.jpg"
+              alt="Priya Lodwal seated in pink saree"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/cleaned/pink-saree-outdoor-portrait.jpg"
+              alt="Priya Lodwal outdoor portrait in pink saree"
+              loading="lazy"
+            />
+          </button>
+
+          <button
+            type="button"
+            class="gallery-item reveal"
+            data-caption=""
+            aria-label="Enlarge event and portfolio photograph"
+          >
+            <img
+              src="gallery image/cleaned/yellow-saree-collage.jpg"
+              alt="Priya Lodwal in yellow saree collage"
+              loading="lazy"
+            />
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= H. EDUCATION ================= -->
+    <section id="education" class="section">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Academic Background</p>
+          <h2><span class="gold-text">Education</span></h2>
+        </div>
+
+        <article class="glass-card education-card reveal">
+          <div class="education-badge" aria-hidden="true">DU</div>
+          <div class="education-details">
+            <span class="exp-industry">University Degree</span>
+            <h3>BA Programme</h3>
+            <p class="education-school">University of Delhi</p>
+            <p class="education-location">Delhi NCR, India</p>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= I. CONTACT ================= -->
+    <section id="contact" class="section section-alt">
+      <div class="container">
+        <div class="section-header reveal">
+          <p class="eyebrow">Get In Touch</p>
+          <h2>LET'S <span class="gold-text">CONNECT</span></h2>
+          <p class="section-lead">
+            Let's connect, collaborate and create something meaningful.
+          </p>
+        </div>
+
+        <!-- Final 3D Connect Hub Scene -->
+        <div class="contact-hub-banner reveal">
+          <canvas
+            id="contact-hub-canvas"
+            class="contact-hub-canvas"
+            aria-label="3D animated hub connecting Priya Lodwal's email and social links"
+          ></canvas>
+        </div>
+
+        <div class="contact-grid">
+          <div class="glass-card contact-info-card reveal">
+            <h3>Direct Contact &amp; Social Profiles</h3>
+            <p>
+              Reach out directly by email or connect through any of my social
+              platforms below.
+            </p>
+
+            <div class="contact-email-box">
+              <span class="meta-label">Email Address</span>
+              <a
+                id="email-link"
+                class="contact-email-link"
+                href="mailto:lodwalpriyayesme05@gmail.com"
+              >
+                lodwalpriyayesme05@gmail.com
+              </a>
+              <div class="email-actions">
+                <a
+                  href="mailto:lodwalpriyayesme05@gmail.com"
+                  class="btn btn-gold btn-sm"
+                >
+                  Send Me an Email
+                </a>
+                <button
+                  id="copy-email-btn"
+                  type="button"
+                  class="btn btn-outline btn-sm"
+                >
+                  Copy Email
+                </button>
+              </div>
+              <span id="copy-status" class="copy-status" aria-live="polite"></span>
+            </div>
+
+            <div class="social-block">
+              <span class="meta-label">Social Links</span>
+              <div class="social-grid">
+                <a
+                  href="https://www.instagram.com/priyaa_5limelightentertainment?gwpx=bnVsbzh3NDFqMDVn"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                  aria-label="Instagram profile (opens in new tab)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="12" cy="12" r="4.5" fill="none" stroke="currentColor" stroke-width="1.8" />
+                    <circle cx="17.5" cy="6.5" r="1.2" fill="currentColor" />
+                  </svg>
+                  <span>Instagram</span>
+                </a>
+
+                <a
+                  href="https://www.linkedin.com/in/priya-lodwal-866293297?utm_source=share_via&utm_content=profile&utm_medium=member_android"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                  aria-label="LinkedIn profile (opens in new tab)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5C4.14 3.5 3.25 4.39 3.25 5.5C3.25 6.6 4.14 7.5 5.25 7.5C6.35 7.5 7.25 6.6 7.25 5.5C7.25 4.39 6.35 3.5 5.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.16 8.22C14.35 8.22 13.38 9.21 12.92 9.95V8.5H9.56C9.6 9.48 9.56 19.5 9.56 19.5H12.92V13.36C12.92 13.02 12.95 12.69 13.05 12.45C13.32 11.78 13.93 11.09 14.97 11.09C16.31 11.09 17.06 12.11 17.06 13.61V19.5H20.44V13.02Z"
+                    />
+                  </svg>
+                  <span>LinkedIn</span>
+                </a>
+
+                <a
+                  href="https://www.facebook.com/share/1FFJjdfeK2/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                  aria-label="Facebook profile (opens in new tab)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M14 13.5H16.5L17.5 9.5H14V7.5C14 6.47 14 5.5 16 5.5H17.5V2.14C17.17 2.1 15.94 2 14.64 2C11.93 2 10 3.66 10 6.7V9.5H7V13.5H10V22H14V13.5Z"
+                    />
+                  </svg>
+                  <span>Facebook</span>
+                </a>
+
+                <a
+                  href="https://pin.it/oo30c4elq"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="social-link"
+                  aria-label="Pinterest profile (opens in new tab)"
+                >
+                  <svg viewBox="0 0 24 24" aria-hidden="true">
+                    <path
+                      fill="currentColor"
+                      d="M12.02 2C6.48 2 3 5.71 3 9.76C3 11.63 3.99 13.96 5.59 14.71C5.83 14.82 5.96 14.77 6.02 14.55C6.07 14.37 6.3 13.42 6.41 12.98C6.44 12.84 6.43 12.73 6.32 12.6C5.79 11.96 5.36 10.78 5.36 9.68C5.36 6.86 7.49 4.13 11.11 4.13C14.24 4.13 16.43 6.26 16.43 9.3C16.43 12.74 14.71 15.13 12.46 15.13C11.21 15.13 10.28 14.1 10.58 12.83C10.94 11.33 11.63 9.71 11.63 8.63C11.63 7.66 11.11 6.85 10.04 6.85C8.78 6.85 7.77 8.15 7.77 9.9C7.77 11.01 8.14 11.76 8.14 11.76L6.66 18.02C6.28 19.65 6.64 21.84 6.69 22.04C6.72 22.16 6.86 22.19 6.93 22.1C7.05 21.95 8.51 20.09 8.95 18.43C9.1 17.87 9.72 15.49 9.72 15.49C10.13 16.26 11.31 16.92 12.57 16.92C16.32 16.92 19 13.46 19 9.17C19 5.04 15.63 2 12.02 2Z"
+                    />
+                  </svg>
+                  <span>Pinterest</span>
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <form id="contact-form" class="glass-card contact-form reveal" novalidate>
+            <h3>Send a Message</h3>
+            <p class="form-note">
+              Fill out the fields below to prepare an email, or connect a
+              submission service (such as Formspree) for direct in-page sending.
+            </p>
+
+            <div class="form-group">
+              <label for="visitor-name">Name</label>
+              <input
+                type="text"
+                id="visitor-name"
+                name="name"
+                placeholder="Your full name"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="visitor-email">Email</label>
+              <input
+                type="email"
+                id="visitor-email"
+                name="email"
+                placeholder="you@example.com"
+                required
+              />
+            </div>
+
+            <div class="form-group">
+              <label for="visitor-message">Message</label>
+              <textarea
+                id="visitor-message"
+                name="message"
+                rows="4"
+                placeholder="Tell me about your event, project, or opportunity..."
+                required
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-gold btn-full">Send Message</button>
+
+            <div id="form-feedback" class="form-feedback" aria-live="polite"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <p>&copy; <span id="current-year"></span> Priya Lodwal &bull; Delhi NCR, India</p>
+      <a href="#top" id="back-to-top-btn" class="back-to-top">Back to Top &uarr;</a>
+    </div>
+  </footer>
+
+  <!-- ================= DETAILS MODAL ================= -->
+  <div
+    id="project-modal"
+    class="modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+  >
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-box glass-card">
+      <button id="modal-close" class="modal-close" type="button" aria-label="Close modal">&times;</button>
+      <p class="eyebrow" id="modal-context">Exposure</p>
+      <h3 id="modal-title">Title</h3>
+      <p id="modal-summary" class="modal-summary">Summary</p>
+      <button id="modal-done-btn" type="button" class="btn btn-gold">Close</button>
+    </div>
+  </div>
+
+  <!-- ================= GALLERY LIGHTBOX MODAL ================= -->
+  <div
+    id="gallery-lightbox"
+    class="modal lightbox-modal hidden"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Enlarged photograph preview"
+  >
+    <div class="modal-backdrop" id="lightbox-backdrop"></div>
+    <div class="lightbox-dialog">
+      <button
+        id="lightbox-close"
+        class="lightbox-close"
+        type="button"
+        aria-label="Close enlarged preview"
+      >
+        &times;
+      </button>
+      <button
+        id="lightbox-prev"
+        class="lightbox-nav lightbox-prev"
+        type="button"
+        aria-label="Previous photograph"
+      >
+        &#8249;
+      </button>
+      <figure class="lightbox-figure">
+        <img id="lightbox-img" src="" alt="" />
+        <figcaption id="lightbox-caption" class="lightbox-caption hidden"></figcaption>
+      </figure>
+      <button
+        id="lightbox-next"
+        class="lightbox-nav lightbox-next"
+        type="button"
+        aria-label="Next photograph"
+      >
+        &#8250;
+      </button>
+    </div>
+  </div>
+
+  <!-- Three.js & GSAP ScrollTrigger (GitHub Pages + local compatible with graceful fallback) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/three@0.128.0/examples/js/loaders/GLTFLoader.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>
